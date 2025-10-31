@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SmartResult — View Result</title>
+
+    <!-- Google font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .content-max { max-width: 1100px; margin: auto; padding: 0 1.25rem; }
+        .card-glow { box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+        .fade-in { animation: fadeIn 1.2s ease both; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px);} to { opacity: 1; transform: translateY(0);} }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-900 antialiased">
+
+<!-- HEADER -->
+<header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="content-max flex items-center justify-between py-4">
+        <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-lg bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold">SR</div>
+            <h1 class="text-lg font-semibold">SmartResult</h1>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-700">
+            <a href="index.html" class="hover:text-indigo-600 transition">Home</a>
+            <a th:href="@{'/results/add'}" class="hover:text-indigo-600 transition">Add Result</a>
+            <a th:href="@{'/results/input'}" class="text-indigo-600 font-semibold">View Result</a>
+            <a href="#contact" class="hover:text-indigo-600 transition">Contact Us</a>
+            <a href="#about" class="hover:text-indigo-600 transition">About</a>
+        </nav>
+    </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="min-h-[80vh] flex flex-col items-center justify-center px-4 fade-in">
+
+    <!-- Title -->
+    <div class="text-center mb-10">
+        <h2 class="text-4xl font-extrabold text-gray-900">View Your Result</h2>
+        <p class="text-gray-600 mt-3 max-w-md mx-auto">
+            Enter your roll number below and click on <strong>Get Result</strong> to see your academic performance.
+        </p>
+    </div>
+
+    <!-- Input Form -->
+    <div class="w-full max-w-md bg-white rounded-2xl p-6 card-glow text-center">
+        <form th:action="@{'/results/view-result'}" method="post" id="resultForm" onsubmit="getResult(event)">
+            <label class="block text-left text-gray-700 font-medium mb-2">Enter Roll Number</label>
+            <input name="rollNumber" type="text" id="rollInput" placeholder="e.g. 123456"
+                   class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-300 text-gray-700"
+                   required />
+            <button type="submit"
+                    class="mt-5 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-lg shadow-md transition transform hover:scale-[1.02]">
+                Get Result
+            </button>
+        </form>
+    </div>
+
+    <!-- Result Section (hidden initially) -->
+    <div id="resultCard" class="w-full max-w-2xl mt-10 hidden fade-in">
+        <div class="bg-white rounded-2xl p-6 card-glow">
+            <div class="flex items-center justify-between border-b pb-4 mb-4">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800">Student Result</h3>
+                    <p class="text-sm text-gray-500" id="studentDetails">Board: National Exams • Semester: 2</p>
+                </div>
+                <span id="rollNumberDisplay" class="text-sm text-gray-500"></span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 mb-6">
+                <div class="p-3 bg-gray-50 rounded-lg text-center">
+                    <div class="text-sm text-gray-500">GPA</div>
+                    <div id="gpa" class="text-2xl font-bold text-indigo-600">—</div>
+                </div>
+                <div class="p-3 bg-gray-50 rounded-lg text-center">
+                    <div class="text-sm text-gray-500">Rank</div>
+                    <div id="rank" class="text-2xl font-bold">—</div>
+                </div>
+                <div class="p-3 bg-gray-50 rounded-lg text-center">
+                    <div class="text-sm text-gray-500">Credits</div>
+                    <div id="credits" class="text-2xl font-bold">—</div>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-semibold text-gray-800 mb-2">Subjects & Marks</h4>
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                    <tr class="border-b text-gray-600">
+                        <th class="pb-2">Subject</th>
+                        <th class="pb-2 text-right">Marks</th>
+                    </tr>
+                    </thead>
+                    <tbody id="marksTable"></tbody>
+                </table>
+            </div>
+
+            <div class="mt-6 flex items-center justify-between text-sm text-gray-500 border-t pt-4">
+                <span>Verified • Secure</span>
+                <button onclick="alert('Downloading PDF...')" class="px-4 py-2 rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-medium">Download PDF</button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="border-t py-6 text-sm text-gray-500 bg-gray-50 text-center">
+    © <span id="year"></span> SmartResult. All rights reserved.
+</footer>
+
+<script>
+
+</script>
+</body>
+</html>

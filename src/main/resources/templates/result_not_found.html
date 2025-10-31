@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Result Not Found — SmartResult</title>
+
+    <!-- Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body { font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+        .card-glow { box-shadow: 0 10px 30px rgba(15,23,42,0.06); }
+        .pop { transform-origin: center; animation: pop .28s ease; }
+        @keyframes pop { from { transform: scale(.96); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-start justify-center py-20 px-4">
+
+<div class="w-full max-w-md">
+    <div class="bg-white rounded-2xl card-glow p-8 text-center pop">
+
+        <!-- red error circle -->
+        <div class="mx-auto w-16 h-16 rounded-full bg-red-50 flex items-center justify-center mb-4">
+            <svg class="w-8 h-8 text-red-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M9 9l6 6M15 9l-6 6"></path>
+            </svg>
+        </div>
+
+        <h1 class="text-2xl font-extrabold text-slate-900 mb-2">Roll number not found</h1>
+        <p class="text-sm text-slate-600 max-w-[28rem] mx-auto">
+            We couldn't find a student with that roll number in our records. Please check the roll number and try again,
+            or add a new student if this is a new entry.
+        </p>
+
+        <!-- helpful hints -->
+        <div class="mt-4 text-sm text-slate-500">
+            <div>Tip: make sure there are no typos and try both with and without leading zeros.</div>
+        </div>
+
+        <!-- actions -->
+        <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <!-- Retry: goes back to previous page or to the view result input -->
+            <a href="javascript:history.back()" class="inline-flex items-center justify-center px-4 py-2 rounded-md bg-white border text-slate-700 hover:bg-slate-50 transition">
+                Try Again
+            </a>
+
+
+
+
+        </div>
+
+         </div>
+</div>
+
+</body>
+</html>

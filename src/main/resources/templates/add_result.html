@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SmartResult — Admin Panel</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .content-max { max-width: 1000px; margin: auto; padding: 0 1.25rem; }
+    .card-glow { box-shadow: 0 6px 40px rgba(0,0,0,0.08); }
+    .fade-in { animation: fadeIn 1.2s ease both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px);} to { opacity: 1; transform: translateY(0);} }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-900 antialiased">
+
+<!-- HEADER -->
+<header class="bg-white shadow-sm sticky top-0 z-50">
+  <div class="content-max flex items-center justify-between py-4">
+    <div class="flex items-center gap-3">
+      <div class="h-10 w-10 rounded-lg bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold">SR</div>
+      <h1 class="text-lg font-semibold">SmartResult Admin</h1>
+    </div>
+
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-700">
+      <a href="/" class="hover:text-indigo-600 transition">Home</a>
+      <a href="/results/add" class="text-indigo-600 font-semibold">Add Student</a>
+      <a href="/results/input" class="hover:text-indigo-600 transition">View Result</a>
+      <a href="/results/marksheet" class="hover:text-indigo-600 transition">Marksheet</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ADMIN FORM -->
+<main class="content-max py-10 fade-in">
+  <div class="bg-white rounded-2xl p-8 card-glow">
+    <h2 class="text-2xl font-bold text-gray-900 text-center mb-6">Add Student & Marks</h2>
+    <p class="text-center text-gray-600 mb-8">Enter student details and marks for five subjects.</p>
+
+    <!-- FORM -->
+    <form th:action="@{'/results/process-form'}"
+          th:object="${studentForm}"
+          method="post"
+          id="studentForm"
+          onsubmit="prepareSubjectsBeforeSubmit()"
+          class="space-y-8">
+
+      <!-- Student Information -->
+      <div>
+        <h3 class="text-lg font-semibold text-indigo-700 mb-3">Student Information</h3>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input th:field="*{name}" placeholder="Full Name" required class="p-3 border rounded-md focus:ring-2 focus:ring-indigo-300" />
+          <input th:field="*{rollNumber}" placeholder="Roll Number (unique)" required class="p-3 border rounded-md focus:ring-2 focus:ring-indigo-300" />
+          <input th:field="*{email}" type="email" placeholder="Email (unique)" required class="p-3 border rounded-md focus:ring-2 focus:ring-indigo-300" />
+          <input th:field="*{schoolName}" placeholder="School Name" required class="p-3 border rounded-md focus:ring-2 focus:ring-indigo-300" />
+          <select th:field="*{gender}" required class="p-3 border rounded-md focus:ring-2 focus:ring-indigo-300">
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+          <input th:field="*{dob}" type="date" required class="p-3 border rounded-md focus:ring-2 focus:ring-indigo-300" />
+        </div>
+      </div>
+
+      <!-- Marks Information -->
+      <div>
+        <h3 class="text-lg font-semibold text-indigo-700 mb-3">Subject Marks</h3>
+        <div id="subjectsContainer" class="space-y-4"></div>
+        <button type="button" onclick="addSubject()" class="mt-4 px-4 py-2 bg-indigo-100 text-indigo-700 rounded-md hover:bg-indigo-200 transition">
+          + Add Subject
+        </button>
+      </div>
+
+      <!-- Submit -->
+      <div class="text-center">
+        <button type="submit" class="px-8 py-3 bg-indigo-600 text-white rounded-full font-semibold hover:bg-indigo-700 transition transform hover:scale-105">
+          Save Student
+        </button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="border-t py-6 text-sm text-gray-500 bg-gray-50 text-center">
+  © <span id="year"></span> SmartResult. All rights reserved.
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Default subjects
+  const subjects = ["Mathematics", "Physics", "Chemistry", "English", "Computer Science"];
+  const container = document.getElementById("subjectsContainer");
+
+  function addSubject(subjectName = "", marks = "", maxMarks = "100", grade = "", remarks = "") {
+    const index = container.children.length;
+    const subjectHTML = `
+      <div class="grid sm:grid-cols-5 gap-3 border-b pb-3">
+        <input name="marks[${index}].subject" placeholder="Subject Name" value="${subjectName}" class="p-2 border rounded-md focus:ring-2 focus:ring-indigo-300" required />
+        <input name="marks[${index}].marks" type="number" placeholder="Marks" value="${marks}" class="p-2 border rounded-md focus:ring-2 focus:ring-indigo-300" required />
+        <input name="marks[${index}].maxMarks" type="number" placeholder="Max Marks" value="${maxMarks}" class="p-2 border rounded-md focus:ring-2 focus:ring-indigo-300" required />
+        <input name="marks[${index}].grade" placeholder="Grade" value="${grade}" class="p-2 border rounded-md focus:ring-2 focus:ring-indigo-300" />
+        <input name="marks[${index}].remark" placeholder="Remarks" value="${remarks}" class="p-2 border rounded-md focus:ring-2 focus:ring-indigo-300" />
+      </div>`;
+    container.insertAdjacentHTML("beforeend", subjectHTML);
+  }
+
+  // Add initial 5 subjects
+  subjects.forEach(s => addSubject(s));
+
+  // Prepare subject data before real form submission
+  function prepareSubjectsBeforeSubmit() {
+    // ✅ No preventDefault — let Thymeleaf form submit normally
+    // You can do any cleanup or formatting here before submit
+  }
+</script>
+</body>
+</html>

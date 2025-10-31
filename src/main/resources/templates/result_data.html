@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SmartResult — Student Marksheet</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .card-glow { box-shadow: 0 6px 40px rgba(0, 0, 0, 0.08); }
+        .content-max { max-width: 950px; margin: auto; padding: 0 1.25rem; }
+        .fade-in { animation: fadeIn 1.2s ease both; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px);} to { opacity: 1; transform: translateY(0);} }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-900 antialiased">
+
+<!-- HEADER -->
+<header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="content-max flex items-center justify-between py-4">
+        <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-lg bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold">SR</div>
+            <h1 class="text-lg font-semibold">SmartResult</h1>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-700">
+            <a href="index.html" class="hover:text-indigo-600 transition">Home</a>
+            <a href="view-result.html" class="hover:text-indigo-600 transition">View Result</a>
+            <a href="add-result.html" class="hover:text-indigo-600 transition">Add Result</a>
+            <a href="#contact" class="hover:text-indigo-600 transition">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<!-- MARKSHEET BODY -->
+<main class="content-max py-10 fade-in">
+    <div class="bg-white rounded-2xl p-8 card-glow">
+
+        <!-- HEADER SECTION -->
+        <div class="text-center mb-10 border-b pb-6">
+            <h2 class="text-3xl font-extrabold text-gray-900">Student Marksheet</h2>
+            <p class="text-gray-500 mt-2">Academic Year: 2025</p>
+        </div>
+
+        <!-- STUDENT DETAILS -->
+        <div class="grid sm:grid-cols-2 gap-6 mb-8">
+            <div class="space-y-2">
+                <p><strong class="text-gray-700">Name:</strong> <span th:text="${student.name}">Aarav Sharma</span></p>
+                <p><strong class="text-gray-700">Roll Number:</strong> <span th:text="${student.rollNumber}">2025-09-001</span></p>
+                <p><strong class="text-gray-700">Email:</strong> <span th:text="${student.email}">aarav@example.com</span></p>
+            </div>
+            <div class="space-y-2">
+                <p><strong class="text-gray-700">School:</strong> <span th:text="${student.schoolName}">Modern Public School</span></p>
+                <p><strong class="text-gray-700">Gender:</strong> <span th:text="${student.gender}">Male</span></p>
+                <p><strong class="text-gray-700">Date of Birth:</strong> <span th:text="${student.dob}">2008-03-15</span></p>
+            </div>
+        </div>
+
+        <!-- SUBJECT MARKS TABLE -->
+        <div class="overflow-x-auto mb-8">
+            <table class="w-full border-collapse text-sm">
+                <thead class="bg-indigo-600 text-white">
+                <tr>
+                    <th class="py-3 px-4 text-left rounded-tl-lg">Subject</th>
+                    <th class="py-3 px-4 text-right">Marks</th>
+                    <th class="py-3 px-4 text-right">Max Marks</th>
+                    <th class="py-3 px-4 text-center">Grade</th>
+                    <th class="py-3 px-4 text-left rounded-tr-lg">Remarks</th>
+                </tr>
+                </thead>
+                <tbody id="marksTable" th:fragment="marksTable">
+                <tr th:each="m : ${marks}" class="hover:bg-gray-50 transition">
+                    <td class="py-3 px-4 font-medium text-gray-800" th:text="${m.subject}">Mathematics</td>
+                    <td class="py-3 px-4 text-right" th:text="${m.marks}">92</td>
+                    <td class="py-3 px-4 text-right" th:text="${m.maxMarks}">100</td>
+                    <td class="py-3 px-4 text-center font-semibold text-indigo-700" th:text="${m.grade}">A+</td>
+                    <td class="py-3 px-4 text-gray-600" th:text="${m.remarks}">Excellent</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="grid sm:grid-cols-3 gap-4 text-center mb-8">
+            <div class="p-4 rounded-lg bg-gray-50">
+                <p class="text-gray-500 text-sm">Total Marks</p>
+                <p id="totalMarks" th:text="${total} + ' / ' + ${maxTotal}" class="text-2xl font-semibold text-indigo-700">—</p>
+            </div>
+            <div class="p-4 rounded-lg bg-gray-50">
+                <p class="text-gray-500 text-sm">Percentage</p>
+                <p  id="percentage" th:text="${percentage}" class="text-2xl font-semibold text-indigo-700">—</p>
+            </div>
+            <div class="p-4 rounded-lg bg-gray-50">
+                <p class="text-gray-500 text-sm">Overall Grade</p>
+                <p  id="overallGrade" th:text="${overallGrade}" class="text-2xl font-semibold text-indigo-700">—</p>
+            </div>
+        </div>
+
+        <!-- FEEDBACK -->
+        <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 text-center">
+            <h4 class="text-lg font-semibold text-indigo-800 mb-2">Teacher’s Feedback</h4>
+            <p id="feedback" class="text-gray-700 max-w-2xl mx-auto">
+                Keep up the great work and continue to excel in all subjects.
+            </p>
+        </div>
+
+        <!-- BUTTON -->
+        <div class="text-center mt-10">
+            <button onclick="window.print()" class="px-8 py-3 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 transition shadow-lg hover:scale-105">
+                Download / Print Marksheet
+            </button>
+        </div>
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="border-t py-6 text-sm text-gray-500 bg-gray-50 text-center">
+    © <span id="year"></span> SmartResult. All rights reserved.
+</footer>
+
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Example dynamic data (replace this with backend data later)
+    const student = {
+      name: "Aarav Sharma",
+      rollNumber: "2025-09-001",
+      email: "aarav@example.com",
+      schoolName: "Modern Public School",
+      gender: "Male",
+      dob: "2008-03-15",
+      subjects: [
+        { subject: "Mathematics", marks: 92, maxMarks: 100, grade: "A+", remarks: "Excellent" },
+        { subject: "Physics", marks: 88, maxMarks: 100, grade: "A", remarks: "Very Good" },
+        { subject: "Chemistry", marks: 90, maxMarks: 100, grade: "A+", remarks: "Excellent" },
+        { subject: "English", marks: 85, maxMarks: 100, grade: "A", remarks: "Good" },
+        { subject: "Computer Science", marks: 95, maxMarks: 100, grade: "A+", remarks: "Outstanding" }
+      ]
+    };
+
+    // Populate student details
+    document.getElementById("name").textContent = student.name;
+    document.getElementById("roll").textContent = student.rollNumber;
+    document.getElementById("email").textContent = student.email;
+    document.getElementById("school").textContent = student.schoolName;
+    document.getElementById("gender").textContent = student.gender;
+    document.getElementById("dob").textContent = student.dob;
+
+    // Populate marks table
+    const marksTable = document.getElementById("marksTable");
+    let total = 0, maxTotal = 0;
+    student.subjects.forEach(s => {
+      total += s.marks;
+      maxTotal += s.maxMarks;
+      const row = `
+        <tr class="hover:bg-gray-50 transition">
+          <td class="py-3 px-4 font-medium text-gray-800">${s.subject}</td>
+          <td class="py-3 px-4 text-right">${s.marks}</td>
+          <td class="py-3 px-4 text-right">${s.maxMarks}</td>
+          <td class="py-3 px-4 text-center font-semibold text-indigo-700">${s.grade}</td>
+          <td class="py-3 px-4 text-gray-600">${s.remarks}</td>
+        </tr>`;
+      marksTable.innerHTML += row;
+    });
+
+    // Calculate total, percentage, grade
+    const percentage = ((total / maxTotal) * 100).toFixed(2);
+    let overallGrade = "";
+    if (percentage >= 90) overallGrade = "A+";
+    else if (percentage >= 80) overallGrade = "A";
+    else if (percentage >= 70) overallGrade = "B";
+    else if (percentage >= 60) overallGrade = "C";
+    else overallGrade = "D";
+
+    document.getElementById("totalMarks").textContent = `${total} / ${maxTotal}`;
+    document.getElementById("percentage").textContent = `${percentage}%`;
+    document.getElementById("overallGrade").textContent = overallGrade;
+
+    // Feedback logic
+    const feedback = document.getElementById("feedback");
+    if (percentage >= 90) feedback.textContent = "Outstanding achievement! You have performed exceptionally well in all subjects.";
+    else if (percentage >= 80) feedback.textContent = "Great job! You have shown consistent and strong performance.";
+    else if (percentage >= 70) feedback.textContent = "Good effort. Keep improving to reach higher excellence.";
+    else feedback.textContent = "Needs improvement. Focus on weak areas and strive harder next time.";
+</script>
+</body>
+</html>
