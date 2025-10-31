@@ -31,7 +31,7 @@
         </div>
 
         <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-700">
-            <a href="#" class="hover:text-indigo-600 transition">Home</a>
+            <a href="/" class="hover:text-indigo-600 transition">Home</a>
             <a th:href="@{'/results/add'}"href="#add" class="hover:text-indigo-600 transition">Add Result</a>
             <a th:href="@{'/results/input'}" href="#view" class="hover:text-indigo-600 transition">View Result</a>
             <a href="#contact" class="hover:text-indigo-600 transition">Contact Us</a>
@@ -44,9 +44,9 @@
     <!-- mobile menu -->
     <div id="mobileMenu" class="md:hidden hidden border-t bg-white">
         <div class="px-6 py-4 flex flex-col gap-3 text-sm text-gray-700">
-            <a href="#" class="hover:text-indigo-600">Home</a>
-            <a href="#add" class="hover:text-indigo-600">Add Result</a>
-            <a href="#view" class="hover:text-indigo-600">View Result</a>
+            <a href="/" class="hover:text-indigo-600">Home</a>
+            <a th:href="@{'/results/add'}" href="#add" class="hover:text-indigo-600">Add Result</a>
+            <a th:href="@{'/results/input'}" href="#view" class="hover:text-indigo-600">View Result</a>
             <a href="#contact" class="hover:text-indigo-600">Contact Us</a>
             <a href="#about" class="hover:text-indigo-600">About</a>
         </div>
@@ -62,7 +62,7 @@
         </p>
 
         <div class="mt-8">
-            <a href="#view" class="inline-block px-8 py-3 text-lg font-semibold bg-indigo-600 hover:bg-indigo-700 text-white rounded-full shadow-lg transition transform hover:scale-105">
+            <a th:href="@{'/results/input'}" href="#view" class="inline-block px-8 py-3 text-lg font-semibold bg-indigo-600 hover:bg-indigo-700 text-white rounded-full shadow-lg transition transform hover:scale-105">
                 Check Your Result
             </a>
         </div>
@@ -124,7 +124,7 @@
             Get your academic performance instantly. Start now with SmartResult.
         </p>
         <div class="mt-8">
-            <a href="#view" class="inline-block px-8 py-3 text-lg font-semibold bg-white text-indigo-700 rounded-full shadow-lg hover:scale-105 transition">
+            <a th:href="@{'/results/input'}" href="#view" class="inline-block px-8 py-3 text-lg font-semibold bg-white text-indigo-700 rounded-full shadow-lg hover:scale-105 transition">
                 Check Your Result
             </a>
         </div>

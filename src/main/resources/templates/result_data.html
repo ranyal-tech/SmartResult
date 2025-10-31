@@ -32,9 +32,9 @@
         </div>
 
         <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-700">
-            <a href="index.html" class="hover:text-indigo-600 transition">Home</a>
-            <a href="view-result.html" class="hover:text-indigo-600 transition">View Result</a>
-            <a href="add-result.html" class="hover:text-indigo-600 transition">Add Result</a>
+            <a href="/" class="hover:text-indigo-600 transition">Home</a>
+            <a th:href="@{'/results/input'}" href="view-result.html" class="hover:text-indigo-600 transition">View Result</a>
+            <a th:href="@{'/results/add'}" href="add-result.html" class="hover:text-indigo-600 transition">Add Result</a>
             <a href="#contact" class="hover:text-indigo-600 transition">Contact</a>
         </nav>
     </div>
